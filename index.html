@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Radio">
+    <link rel="apple-touch-icon" href="js/audifonos.png">
+    <meta name="msapplication-TileImage" content="js/audifonos.png">
+    <meta name="msapplication-TileColor" content="#000000">
+    <link rel="manifest" href="./manifest.json">
+    <title>Zorb FM.!! 📻</title>
+    <link rel="shortcut icon" href="js/1.png" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <style>
+        body {
+            font-size: 1.5vw;
+            font-family: 'Arial Black', 'Arial', sans-serif;
+            text-align: center;
+            background: #000000;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            position: relative;
+            overflow-x: hidden; 
+            overflow-y: hidden;
+            background-attachment: fixed;
+        }
+        
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        #lunaradio {
+            width: 100%;
+            height: 100%;
+            margin: auto;
+            padding: 0;
+        }
+        
+        @font-face { 
+            font-family: 'GROBOLD';
+            src: url('js/Urban Heroes.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        #reloj {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: linear-gradient(135deg, #000000 0%, #333333 50%, #000000 100%);
+            color: #ffffff;
+            font-family: 'GROBOLD', sans-serif;
+            text-align: center;
+            border-radius: 0 0 15px 0;
+            padding: 10px 15px;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+            z-index: 10;
+            max-width: 20%;
+            border-right: 2px solid #ff0000;
+            border-bottom: 2px solid #ff0000;
+        }
+
+        .reloj-fecha {
+            font-size: 1vw;
+            font-weight: normal;
+            margin-bottom: 5px;
+            color: #cccccc;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .reloj-hora {
+            font-size: 1.5vw;
+            font-weight: bold;
+            letter-spacing: 0.1em;
+            color: #ff0000;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            #reloj {
+                font-size: 2.5vw;
+                max-width: 70%;
+                padding: 10px 15px;
+            }
+
+            .reloj-fecha {
+                font-size: 3vw;
+            }
+
+            .reloj-hora {
+                font-size: 3vw;
+            }
+        }
+        
+        .emoji-button {
+            font-size: 20px;
+            width: 40px;
+            height: 30px;
+            border: none;
+            border-radius: 20%;
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            color: white;
+            cursor: pointer;
+            box-shadow: 0px 2px 5px rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            margin-left: 5px;
+            border: 1px solid #ff0000;
+        }
+
+        .emoji-button:hover {
+            background: linear-gradient(135deg, #333333 0%, #000000 100%);
+            transform: scale(1.1);
+        }
+
+        .emoji-picker {
+            position: absolute;
+            bottom: 60px;
+            left: 0px;
+            background: #000000;
+            border: 2px solid #ff0000;
+            border-radius: 10px;
+            padding: 10px;
+            display: none;
+            box-shadow: 0px 4px 15px rgba(255, 0, 0, 0.3);
+            z-index: 1000;
+        }
+
+        .emoji-picker span {
+            font-size: 20px;
+            cursor: pointer;
+            margin: 5px;
+            display: inline-block;
+            transition: transform 0.2s;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        .emoji-picker span:hover {
+            transform: scale(1.2);
+            background: rgba(255, 0, 0, 0.2);
+        }
+
+        /* Botones flotantes con estilo rap/hip-hop */
+        #comment-btn,
+        #info-btn,
+        #contact-btn,
+        #chat-btn {
+            position: fixed;
+            bottom: 2vh;
+            cursor: pointer;
+            z-index: 2;
+            font-size: 2vh;
+            padding: 2vh;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            color: white;
+            border: 2px solid #ff0000;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        #comment-btn:hover,
+        #info-btn:hover,
+        #contact-btn:hover,
+        #chat-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(255, 0, 0, 0.5);
+            background: linear-gradient(135deg, #333333 0%, #000000 100%);
+        }
+
+        @media (max-width: 100vh) {
+            body { 
+                font-size: 1vw;
+            }
+
+            #comment-btn,
+            #info-btn,
+            #contact-btn,
+            #chat-btn {
+                font-size:3vw;
+                padding: 1vw;
+            }
+        }
+
+        #comment-btn {
+            left: 2vw;
+            margin-right: 1px;
+        }
+
+        #info-btn {
+            left: 12vw;
+            margin-right: 1px;
+        }
+
+        #contact-btn {
+            left: 22vw;
+            margin-right: 1px;
+        }
+        
+        #chat-btn {
+            right: 2vw;
+            animation: pulse 2s infinite;
+        }
+        
+        /* Modales con estilo rap/hip-hop */
+        #comment-modal,
+        #info-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+            z-index: 3;
+            transition: opacity 0.5s ease-in-out;
+            max-width: 350px;
+            width: 90vw;
+            border: 2px solid #ff0000;
+            color: white;
+        }
+        
+        #contact-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+            z-index: 3;
+            transition: opacity 0.5s ease-in-out;
+            width: 50vw;
+            max-width: 300px;
+            border: 2px solid #ff0000;
+            color: white;
+        }
+        
+        #chat-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+            z-index: 3;
+            transition: opacity 0.5s ease-in-out;
+            max-width: 350px;
+            width: 90vw;
+            border: 2px solid #ff0000;
+            color: white;
+        }
+        /* Agrega esto en el estilo de index.html */
+.chat-message:first-child {
+    background: linear-gradient(135deg, rgba(255, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.8) 100%);
+    border: 2px solid #ff0000;
+}
+
+.chat-message:nth-child(2) {
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 0, 0, 0.3);
+    font-size: 12px;
+}
+
+/* Estilo para el input placeholder */
+#chat-input::placeholder {
+    color: #999999;
+    font-style: italic;
+}
+
+        #comment-modal h2,
+        #info-modal h2,
+        #contact-modal h2,
+        #chat-modal h2 {
+            font-size: max(1.5vw, 20px);
+            color: #ff0000;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+            margin-top: 0;
+            border-bottom: 2px solid #ff0000;
+            padding-bottom: 10px;
+        }
+        
+        /* En la sección de estilos del index.html, agrega: */
+#info-container {
+    text-align: center;
+    max-height: 400px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #ff0000 #333333;
+    font-size: 18px;
+}
+
+#info-container p,
+#info-container h2,
+#info-container h3 {
+    text-align: center;
+    margin: 15px auto;
+    max-width: 90%;
+}
+
+#info-container img {
+    display: block;
+    margin: 15px auto;
+}
+
+#info-container .social-btn {
+    display: inline-block;
+    margin: 10px;
+}
+
+#info-container hr {
+    margin: 20px auto;
+    width: 80%;
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #ff0000, transparent);
+}
+        
+        #contact-container {
+            text-align: center;
+            max-height: 100vh;
+            overflow-y: auto;
+        }
+
+        #comment-modal.show,
+        #info-modal.show,
+        #contact-modal.show,
+        #chat-modal.show {
+            display: block;
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            cursor: pointer;
+            font-size: 20px;
+            color: #ff0000;
+            background: #000000;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ff0000;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close-btn:hover {
+            background: #ff0000;
+            color: #000000;
+            transform: rotate(90deg);
+        }
+
+        #comment-input,
+        #chat-input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            font-size: 14px;
+            background: #000000;
+            border: 1px solid #ff0000;
+            border-radius: 5px;
+            color: white;
+        }
+
+        #comments-container,
+        #info-container,
+        #contact-container,
+        #chat-messages {
+            max-height: 30vh;
+            overflow-y: auto;
+            margin-top: 2vh;
+            text-align: left;
+            font-size: 18px;
+        }
+
+        .comment-item,
+        .info-item,
+        .contact-item,
+        .chat-message {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 2vh;
+    padding: 2vh;
+    border: 1px solid #ff0000;
+    border-radius: 1vh;
+    background: rgba(255, 0, 0, 0.1);
+    text-align: center;
+}
+
+        .delete-btn {
+            background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+            color: #fff;
+            padding: 1vh 2vw;
+            border: none;
+            border-radius: 1vh;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .delete-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+
+        .social-btn {
+            display: block;
+            margin-bottom: 1vh;
+            text-align: center;
+            padding: 10px;
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            border: 1px solid #ff0000;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            background: linear-gradient(135deg, #333333 0%, #000000 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+        }
+
+        #ad-images-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 50%;
+        }
+
+        #ad-images {
+            text-align: center;
+        }
+
+        #ad-images img {
+            display: none;
+            max-width: 100%;
+            max-height: 100vh;
+            border: 2px solid #ff0000;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+        }
+
+        #ad-images img:first-child {
+            display: block;
+        }
+        
+        #imagen-esquina {
+        position: fixed;
+        top: 1px;
+        right: 1px;
+        z-index: 999;
+    }
+
+    #imagen-esquina img {
+        width: 70px;
+        height: auto;
+        filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.5));
+        transition: all 0.3s ease;
+        animation: blink 2s infinite;
+    }
+
+    #imagen-esquina img:hover {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 15px rgba(255, 0, 0, 0.8));
+        animation: none; /* Detiene el parpadeo al hacer hover */
+    }
+
+    /* Efecto de parpadeo */
+    @keyframes blink {
+        0%, 100% {
+            opacity: 1;
+            filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.5));
+        }
+        50% {
+            opacity: 0.7;
+            filter: drop-shadow(0 0 15px rgba(255, 0, 0, 0.9));
+        }
+    }
+        
+        #contact-modal {
+            font-size: 16px;
+        }
+
+        #contact-modal p {
+            min-width: 50px;
+            font-size: max(16px, 2vw);
+            color: #cccccc;
+        }
+
+        #offline-message {
+            display: none;
+            background-color: rgba(0, 0, 0, 0.95);
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        #offline-message h1 {
+            font-size: 7vw;
+            color: #ff0000;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+            margin-bottom: 20px;
+        }
+
+        #video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            min-width: 100%;
+            min-height: 100%;
+            z-index: -1;
+            opacity: 0.7;
+            filter: grayscale(50%) contrast(160%);
+        }
+
+        /* WhatsApp Style Notification */
+        #whatsapp-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            display: none;
+            animation: slideIn 0.5s ease-out;
+            max-width: 300px;
+            border-left: 5px solid #000000;
+        }
+
+        #whatsapp-notification.hide {
+            animation: slideOut 0.5s ease-in forwards;
+        }
+
+        #whatsapp-notification .notification-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        #whatsapp-notification .notification-icon {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+
+        #whatsapp-notification .notification-title {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        #whatsapp-notification .notification-body {
+            font-size: 14px;
+            text-align: left;
+        }
+
+        #whatsapp-notification .notification-time {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: right;
+            margin-top: 5px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        #send-chat-btn {
+            width: 25%;
+            padding: 8px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            font-size: 14px;
+            background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #send-chat-btn:hover {
+            background: linear-gradient(135deg, #cc0000 0%, #ff0000 100%);
+            transform: scale(1.05);
+        }
+
+        #chat-input-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .chat-message {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 10px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #ff0000, transparent);
+            margin: 20px 0;
+        }
+    </style>
+    <script src="tuscript.js" defer></script>
+</head>
+
+<body>
+    <!-- Notificación estilo WhatsApp -->
+    <div id="whatsapp-notification">
+        <div class="notification-header">
+            <div class="notification-icon">📻</div>
+            <div class="notification-title">Zorb FM</div>
+        </div>
+        <div class="notification-body">
+            ¡Estás escuchando Zorb FM! 🎧<br>
+            La mejor música rap y hip-hop 24/7
+        </div>
+        <div class="notification-time">Ahora</div>
+    </div>
+
+    <!-- Mensaje de sin conexión -->
+    <div id="offline-message">
+        <h1>🚫 Sin Conexión</h1>
+        <p>No hay conexión a Internet disponible</p>
+        <img src="js/no-wifi.png" alt="Sin conexión" style="width: 100px; height: auto; margin: 20px; ">
+        <p>Intenta reconectarte para seguir escuchando</p>
+    </div>
+
+    <video autoplay muted loop id="video-background" preload="auto">
+        <source src="js/Fondo2.mp4" type="video/mp4">
+        Tu navegador no soporta el elemento de video.
+    </video>
+    
+    <div id="reloj"></div>
+
+    <div id="lunaradio"></div>
+    
+    <!-- Botones flotantes -->
+    <div id="chat-btn">
+        <i class="fas fa-comments"></i>
+    </div>
+
+    <div id="comment-btn">
+        <i class="fas fa-bullhorn"></i>
+    </div>
+
+    <div id="info-btn">
+        <i class="fas fa-info-circle"></i>
+    </div>
+
+    <div id="contact-btn">
+        <i class="fas fa-envelope"></i>
+    </div>
+    
+    <div id="imagen-esquina">
+        <img src="js/uttlogo.png" alt="Imagen Esquina">
+    </div>
+
+    <!-- Modales -->
+    <div id="chat-modal">
+        <div class="modal-close-btn" onclick="closeChatModal()">&times;</div>
+        <div id="chat-container">
+            <h2>Chat en Vivo 💬</h2>
+            <div id="chat-messages"></div>
+            
+            <div id="chat-input-container">
+                <div class="emoji-picker" id="emojiPicker">
+                    <span>😀</span><span>😂</span><span>😍</span><span>😎</span><span>😭</span>
+                    <span>👍</span><span>🔥</span><span>❤️</span><span>🎉</span><span>😜</span>
+                    <span>💀</span><span>🌹</span><span>🍒</span><span>🍕</span><span>⚽</span>
+                    <span>⚾</span><span>🌎</span><span>🌑</span><span>🚌</span><span>👓</span>   
+                </div>
+                <input type="text" id="chat-input" placeholder="Escribe tu mensaje...">
+                <button class="emoji-button" id="emojiButton">😊</button>
+                <button id="send-chat-btn" onclick="sendMessage()">Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="comment-modal">
+        <span class="modal-close-btn" onclick="closeComments()">&times;</span>
+        <h2>Anuncios 📣</h2>
+        <div id="ad-images">
+            <img src="js/imagen1.jpg" alt="h" width="400" height="340" style="border-radius: 20px;">
+            <img src="js/imagen2.jpg" alt="h" width="400" height="340" style="border-radius: 20px;">
+            <img src="js/imagen3.jpg" alt="h" width="400" height="340" style="border-radius: 20px;">
+            <img src="js/imagen4.jpg" alt="h" width="400" height="340" style="border-radius: 20px;">
+            <img src="js/imagen5.png" alt="h" width="400" height="340" style="border-radius: 20px;">
+        </div>
+        <div id="comments-container"></div>
+    </div>
+
+    <!-- En el index.html, dentro del modal de información (#info-modal) -->
+<div id="info-modal">
+    <span class="modal-close-btn" onclick="closeInfo()">&times;</span>
+    <h2>Información ℹ️</h2>
+    <div id="info-container">
+        <div style="text-align: center; padding: 10px;">
+            <a style="font-size: 1.2em; font-weight: bold; color: #ff0000;">¡Bienvenido a Zorb FM!</a>
+        </div>
+        <hr>
+        <div style="text-align: center;">
+            <p>Con más de 10 años de experiencia, Radio y Publicidad de Chiqutempan se ha consolidado como una propuesta radiofónica importante en la zona centro del estado de Tlaxcala.</p>
+            <p>Nuestra Organización está conformada por un equipo de profesionales y emprendedores dispuestos a brindar un servicio diferente a nuestros radioescuchas y clientes.</p>
+            <img src="js/Untitled.png" alt="" style="width: 100%; max-width: 80px; display: block; margin: 20px auto;">
+        </div>
+        <hr>
+        <div style="text-align: center;">
+            <h3>Radio y Publicidad de Chiautempan - La Q Manda 10-45,</h3>
+            <p>Se distingue por el uso de infraestructura tecnológica suficiente para alcanzar la más alta calidad en la transmisión de nuestras señales en nuestras diferentes plataformas a Digitales.</p>
+            <img src="js/Untitled (1).png" alt="" style="width: 100%; max-width: 80px; display: block; margin: 20px auto;">
+        </div>
+        <hr>
+        <div style="text-align: center;">
+            <p>®Zorb FM - Productora de Medios Digitales</p>
+            <img src="js/uttlogo2.png" alt="" style="width: 20%; max-width: 60px; display: block; margin: 20px auto;">
+        </div>
+        <hr>
+        <div style="text-align: center;">
+            <a class="social-btn" href="https://api.whatsapp.com/send/?phone=2411179924&text&type=phone_number&app_absent=0" target="_blank"><i class="fab fa-whatsapp"></i> Whatsapp</a>
+        </div>
+    </div>
+</div>
+
+    <!-- En el index.html, dentro del modal de contacto (#contact-modal) -->
+<div id="contact-modal">
+    <span class="modal-close-btn" onclick="closeContact()">&times;</span>
+    <h2>Contacto 📧</h2>
+    <div id="contact-container">
+        <a class="social-btn" href="mailto:laquemandafm1045@hotmail.com" target="_blank"><i class="fas fa-envelope"></i> Correo Electrónico</a>
+        <a class="social-btn" href="https://wa.me/2462621697" target="_blank"><i class="fab fa-whatsapp"></i> Teléfono</a>
+        <a class="social-btn" href="https://www.facebook.com/profile.php?id=100063534648363&mibextid=ZbWKwL" target="_blank"><i class="fab fa-facebook"></i> Facebook</a>
+        <a class="social-btn" href="https://www.facebook.com/share/1G3BVKTDyu/?mibextid=qi2Omg" target="_blank"><i class="fab fa-facebook"></i>La Felina</a>
+        <a class="social-btn" href="https://www.facebook.com/pikackudelaQmanda?mibextid=ZbWKwL" target="_blank"><i class="fab fa-facebook"></i>Pika chu</a>
+    </div>
+    <!-- Texto de ubicación más pequeño -->
+    <p style="font-size: 14px; margin: 15px 0 5px 0; color: #cccccc;">Ubicación 📍</p>
+    <p style="font-size: 12px; margin: 0 0 15px 0; color: #999999;">Centro, Santa Ana Chiautempan, Tlax.</p>
+    <div id="map-container">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15064.374456948438!2d-98.1969924!3d19.3154973!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85cfdeeafc1cca45%3A0x78788af23e8f3872!2sCentro%2C%20Santa%20Ana%20Chiautempan%2C%20Tlax.!5e0!3m2!1ses-419!2smx!4v1703809831513!5m2!1ses-419!2smx" 
+            width="200" 
+            height="200" 
+            style="border:0; border-radius: 10px; border: 1px solid #ff0000;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+</div>
+
+    <!-- Scripts -->
+    <script src="./script.js"></script>
+    <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+    <script src="js/lunaradio-sincors.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+
+    <script>
+        // Sistema de notificación estilo WhatsApp
+        let notificationInterval;
+        
+        function showWhatsAppNotification() {
+            const notification = document.getElementById('whatsapp-notification');
+            notification.style.display = 'block';
+            notification.classList.remove('hide');
+            
+            // Ocultar después de 5 segundos
+            setTimeout(() => {
+                notification.classList.add('hide');
+                setTimeout(() => {
+                    notification.style.display = 'none';
+                }, 500);
+            }, 5000);
+        }
+        
+        function startNotificationCycle() {
+            // Mostrar inmediatamente al cargar
+            setTimeout(showWhatsAppNotification, 2000);
+            
+            // Mostrar cada 30 minutos
+            notificationInterval = setInterval(showWhatsAppNotification, 30 * 60 * 1000);
+        }
+        
+        function stopNotificationCycle() {
+            if (notificationInterval) {
+                clearInterval(notificationInterval);
+            }
+        }
+        
+        // Verificar estado de conexión (corregido)
+        function checkOnlineStatus() {
+            var offlineMessage = document.getElementById("offline-message");
+            // Solo mostrar si realmente está offline
+            if (!navigator.onLine) {
+                offlineMessage.style.display = "flex";
+            } else {
+                offlineMessage.style.display = "none";
+            }
+        }
+        
+        // Inicializar cuando la página carga
+        window.addEventListener("load", function() {
+            // Verificar conexión
+            checkOnlineStatus();
+            
+            // Iniciar ciclo de notificaciones solo si hay conexión
+            if (navigator.onLine) {
+                startNotificationCycle();
+            }
+            
+            // Escuchar cambios en la conexión
+            window.addEventListener("online", function() {
+                checkOnlineStatus();
+                startNotificationCycle();
+            });
+            
+            window.addEventListener("offline", function() {
+                checkOnlineStatus();
+                stopNotificationCycle();
+            });
+        });
+        
+        // Reloj
+        function actualizarReloj() {
+            const reloj = document.getElementById('reloj');
+            const ahora = new Date();
+    
+            const dia = String(ahora.getDate()).padStart(2, '0');
+            const mes = String(ahora.getMonth() + 1).padStart(2, '0');
+            const año = ahora.getFullYear();
+    
+            const horas = String(ahora.getHours()).padStart(2, '0');
+            const minutos = String(ahora.getMinutes()).padStart(2, '0');
+            const segundos = String(ahora.getSeconds()).padStart(2, '0');
+    
+            const fecha = `${dia}/${mes}/${año}`;
+            const hora = `${horas}:${minutos}:${segundos}`;
+    
+            reloj.innerHTML = `
+                <div class="reloj-fecha">${fecha}</div>
+                <div class="reloj-hora">${hora}</div>
+            `;
+        }
+    
+        setInterval(actualizarReloj, 1000);
+        actualizarReloj();
+        
+        // Cambio de imágenes en anuncios
+        var currentIndex = 0;
+        var images = document.querySelectorAll('#ad-images img');
+        var totalImages = images.length;
+    
+        function showImage(index) {
+            images.forEach(img => img.style.display = 'none');
+            images[index].style.display = 'block';
+        }
+    
+        function nextImage() {
+            currentIndex = (currentIndex + 1) % totalImages;
+            showImage(currentIndex);
+        }
+    
+        setInterval(nextImage, 5000);
+        
+        // Configuración del reproductor de radio (SIN CAMBIOS)
+        $("#lunaradio").lunaradio({ 
+            userinterface: "big",
+            backgroundcolor: "",
+            fontcolor: "#FFFFFF",
+            hightlightcolor: "#FF0000",
+            fontname: "GROBOLD",
+            googlefont: "Anton&display=swap",
+            fontratio: "0.4",
+            radioname: "🎶 Conectando Mentes 🎶",
+            scroll: "true",
+            coverimage: "js/zorb.png",
+            onlycoverimage: "true",
+            coverstyle: "animated",
+            usevisualizer: "real",
+            visualizertype: "1",
+            metadatatechnic: "",
+            ownmetadataurl: "",
+            streamurl: "https://stream.zeno.fm/zn7knqgkbx4tv",
+            streamtype: "radiozeno",
+            icecastmountpoint: "",
+            shoutcastpath: "/stream",
+            shoutcastid: "1",
+            streamsuffix: "",
+            radionomyid: "",
+            radionomyapikey: "",
+            radiojarid: "",
+            radiocoid: "",
+            itunestoken: "1000lIPN",
+            metadatainterval: "15000",
+            volume: "50",
+            debug: "false",
+            autoplay: "true"
+        });
+        
+        // Eventos de los botones
+        $("#comment-btn").click(function () {
+            $("#comment-modal").addClass("show");
+        });
+        
+        $("#info-btn").click(function () {
+            $("#info-modal").addClass("show");
+        });
+        
+        $("#contact-btn").click(function () {
+            $("#contact-modal").addClass("show");
+        });
+        
+        $("#chat-btn").click(function () {
+            $("#chat-modal").addClass("show");
+        });
+        
+        $(".modal-close-btn").click(function () {
+            $(this).closest(".modal").removeClass("show");
+        });
+        
+        function closeComments() {
+            $("#comment-modal").removeClass("show");
+        }
+        
+        function closeInfo() {
+            $("#info-modal").removeClass("show");
+        }
+        
+        function closeContact() {
+            $("#contact-modal").removeClass("show");
+        }
+        
+        function closeChatModal() {
+            $("#chat-modal").removeClass("show");
+        }
+        
+        // Cerrar modales al hacer clic fuera
+        $(document).click(function(event) {
+            if ($(event.target).is('.modal')) {
+                $(event.target).removeClass('show');
+            }
+        });
+    </script>
+</body>
+</html>
